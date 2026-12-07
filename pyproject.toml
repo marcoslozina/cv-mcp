@@ -1,0 +1,22 @@
+[project]
+name = "cv-mcp"
+version = "0.1.0"
+description = "MCP server that exposes Marcos Lozina's CV as queryable tools"
+requires-python = ">=3.12"
+dependencies = [
+    # Pinned to v1: the code uses FastMCP, which v2 renamed to MCPServer.
+    "mcp>=1.2.0,<2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+# No build backend: this is a script-style project run with `uv run`.
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
