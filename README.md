@@ -2,8 +2,10 @@
 
 > **A CV you can ask questions to.** Instead of skimming a PDF, an MCP-capable assistant queries this server and gets answers that **cite the CV section they came from**.
 
-![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)
-![MCP](https://img.shields.io/badge/protocol-MCP-purple.svg)
+![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-FastMCP%20v1-7c3aed)
+![pytest](https://img.shields.io/badge/tested%20with-pytest-0A9EDC?logo=pytest&logoColor=white)
+![uv](https://img.shields.io/badge/packaged%20with-uv-DE5FE9)
 
 ## What you can ask
 
