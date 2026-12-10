@@ -1,44 +1,67 @@
 # cv-mcp
 
-Marcos Lozina's CV exposed as [MCP](https://modelcontextprotocol.io) tools. Instead of reading a PDF, an MCP-capable assistant asks this server targeted questions and gets answers that cite the CV section they came from.
+> **A CV you can ask questions to.** Instead of skimming a PDF, an MCP-capable assistant queries this server and gets answers that **cite the CV section they came from**.
 
-## Tools
+![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)
+![MCP](https://img.shields.io/badge/protocol-MCP-purple.svg)
 
-- `get_profile()`: name, headline, summary, languages, certifications, links.
-- `list_experience()`: employers in order with role and period.
-- `get_experience(company)`: details for one employer or client (partial match, e.g. `"latam"`, `"tenpo"`).
-- `search_projects(technology)`: projects that use a technology or keyword (e.g. `"fastapi"`, `"rag"`).
+## What you can ask
 
-Every answer includes a `source` field pointing to the Markdown CV.
+| Tool | Returns |
+|---|---|
+| `get_profile()` | Name, headline, summary, languages, certifications, links |
+| `list_experience()` | Employers in order, with role and period |
+| `get_experience(company)` | Details for one employer or client (partial match: `"latam"`, `"tenpo"`) |
+| `search_projects(technology)` | Projects that use a technology or keyword (`"fastapi"`, `"rag"`) |
 
-## Run
+Every answer includes a `source` field pointing to the section of the Markdown CV it came from.
+
+## Quick start
 
 ```bash
-cd cv/mcp-server
-uv sync
-uv run pytest        # tests, including a check that data matches the Markdown CV
-uv run python -m cv_mcp.server   # starts the stdio server
+git clone https://github.com/marcoslozina/cv-mcp.git
+cd cv-mcp
+uv sync                              # needs Python 3.12+
+uv run python -m cv_mcp.server       # starts the stdio server
 ```
 
-## Connect a client
+## Connect it to a client
 
-Claude Desktop (`claude_desktop_config.json`), replacing the path with your own:
+Add this to Claude Desktop's `claude_desktop_config.json`, replacing the path with your own:
 
 ```json
 {
   "mcpServers": {
     "marcos-lozina-cv": {
       "command": "uv",
-      "args": ["run", "--directory", "/ABSOLUTE/PATH/TO/cv/mcp-server", "python", "-m", "cv_mcp.server"]
+      "args": ["run", "--directory", "/ABSOLUTE/PATH/TO/cv-mcp", "python", "-m", "cv_mcp.server"]
     }
   }
 }
 ```
 
-## Keeping it in sync
+## Tests
 
-The source of truth for the human-readable CV is `cv/empresa/AI_Engineer_Fullstack_Content.md`. The structured data lives in `cv_mcp/data.py`. When the CV changes, update `data.py` too. The test suite fails if a company or project listed in `data.py` no longer appears in the Markdown file.
+```bash
+uv run pytest
+```
 
-## Scope
+The **drift check** (does `data.py` still match the Markdown CV?) only runs when you point it at the Markdown source. Without that variable it is skipped:
 
-Only public CV information is exposed. No phone number, no email, no private data.
+```bash
+CV_MD_PATH=/path/to/AI_Engineer_Fullstack_Content.md uv run pytest
+```
+
+## Keeping the data in sync
+
+- The human-readable source of truth is `AI_Engineer_Fullstack_Content.md`. It is **not** part of this repo.
+- The structured data the server serves lives in `cv_mcp/data.py`. When the CV changes, update `data.py` too.
+- The drift check fails if a company or project in `data.py` no longer appears in the Markdown file.
+
+## Privacy
+
+Only public CV information is exposed. `data.py` contains no phone number and no email address.
+
+## Stack
+
+Python 3.12+ · [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) (`mcp>=1.2.0,<2`, pinned to v1 because the code uses `FastMCP`) · pytest
