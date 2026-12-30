@@ -37,7 +37,8 @@ PROFILE = {
         "Senior engineer with 12+ years building production systems end to end, "
         "now focused on AI engineering: RAG pipelines, agentic workflows and "
         "LLM-powered products on real business data. Measures quality instead of "
-        "assuming it (0.90 RAGAS Context Precision on production RAG systems)."
+        "assuming it (13/13 out-of-corpus trap questions abstained in a public RAG eval) "
+        "and builds AI that cites its sources and abstains when it should."
     ),
     "links": {
         "linkedin": "https://linkedin.com/in/marcos-raimundo-lozina",
@@ -58,6 +59,12 @@ EXPERIENCE: tuple[Experience, ...] = (
         role="Senior Software Engineer | Agentic AI & Python",
         start="2026-11",
         end="present",
+        bullets=(
+            "Building agentic development workflows in Python, with AI coding agents "
+            "(Claude Code) generating client features.",
+            "Designing the agent flows that produce the code, and reviewing and validating "
+            "everything they generate.",
+        ),
     ),
     Experience(
         company="Globant",
@@ -184,5 +191,11 @@ PROJECTS: tuple[Project, ...] = (
         tech=(
             "Python", "FastAPI", "LangGraph", "Ollama", "pgvector", "OpenTelemetry", "RAG",
         ),
+    ),
+    Project(
+        name="cv-mcp",
+        url="https://github.com/marcoslozina/cv-mcp",
+        summary="This CV as an MCP server with cited answers.",
+        tech=("Python", "MCP", "pytest"),
     ),
 )
