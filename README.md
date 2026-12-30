@@ -2,10 +2,22 @@
 
 > **A CV you can ask questions to.** Instead of skimming a PDF, an MCP-capable assistant queries this server and gets answers that **cite the CV section they came from**.
 
-![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 ![MCP](https://img.shields.io/badge/MCP-FastMCP%20v1-7c3aed)
-![pytest](https://img.shields.io/badge/tested%20with-pytest-0A9EDC?logo=pytest&logoColor=white)
-![uv](https://img.shields.io/badge/packaged%20with-uv-DE5FE9)
+![pytest](https://img.shields.io/badge/pytest-0A9EDC?logo=pytest&logoColor=white)
+![uv](https://img.shields.io/badge/uv-DE5FE9)
+
+### At a glance
+
+| | |
+|---|---|
+| **What** | An MCP server that serves a CV as four tools |
+| **Answers** | Profile, employers, one employer in detail, projects by technology |
+| **Traceable** | Every answer names the CV section it came from |
+| **Private by design** | Public CV information only: no phone, no email |
+| **Runs on** | Any MCP client over stdio (Claude Desktop, Claude Code, others) |
 
 ## What you can ask
 
@@ -64,6 +76,15 @@ CV_MD_PATH=/path/to/AI_Engineer_Fullstack_Content.md uv run pytest
 
 Only public CV information is exposed. `data.py` contains no phone number and no email address.
 
-## Stack
+## Tech stack
 
-Python 3.12+ · [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) (`mcp>=1.2.0,<2`, pinned to v1 because the code uses `FastMCP`) · pytest
+| Area | Tools |
+|---|---|
+| Language | Python 3.12+ |
+| Protocol | [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) `mcp>=1.2.0,<2` (pinned to v1 because the code uses `FastMCP`) |
+| Packaging | uv |
+| Tests | pytest, with a drift check against the Markdown CV |
+
+## License
+
+MIT. See [LICENSE](LICENSE).
