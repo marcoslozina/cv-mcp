@@ -55,7 +55,7 @@ PROFILE = {
 EXPERIENCE: tuple[Experience, ...] = (
     Experience(
         company="Svitla Systems",
-        role="Senior Software Engineer, Python & Java / Agentic AI",
+        role="Senior Software Engineer | Agentic AI & Python",
         start="2026-11",
         end="present",
     ),
@@ -71,8 +71,8 @@ EXPERIENCE: tuple[Experience, ...] = (
             "to sub-second across 300+ docs; patterns adopted by LATAM teams.",
             "Built multi-step LLM automation pipelines in Python (Celery, n8n) deployed on "
             "GKE with the Gemini API.",
-            "Led the Java 17 migration of core services; built React + TypeScript front-ends "
-            "consuming the Spring Boot APIs.",
+            "Alongside the AI work: led the Java 17 migration of core services and built "
+            "React + TypeScript front-ends.",
         ),
         tech=(
             "Python", "LangChain", "LangGraph", "RAG", "LLM", "Vertex AI", "Gemini API",
@@ -86,8 +86,8 @@ EXPERIENCE: tuple[Experience, ...] = (
         start="2022-02",
         end="2023-12",
         bullets=(
-            "Architected a real-time inbox messaging platform on Apache Kafka (+20% MAU), "
-            "with a React + TypeScript UI on top of Spring Boot microservices.",
+            "Architected a real-time inbox platform on Apache Kafka (+20% MAU), "
+            "with a React + TypeScript UI over Spring Boot microservices.",
             "Shipped one of the company's first production LLM automations in Python "
             "(OpenAI API) for financial text classification.",
             "Delivered cloud-native microservices on AWS and Azure with zero-downtime deploys.",
@@ -140,7 +140,7 @@ EXPERIENCE: tuple[Experience, ...] = (
         end="2017-06",
         bullets=(
             "Built mission-critical legal-tech systems for 50+ government agencies in Brazil: "
-            "high-volume document processing and court-workflow automation.",
+            "document processing and court-workflow automation.",
         ),
         tech=("Java", "Spring", "Java EE", "Struts", "Hibernate", "PostgreSQL"),
     ),
