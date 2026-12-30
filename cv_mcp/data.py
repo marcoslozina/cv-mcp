@@ -177,7 +177,12 @@ PROJECTS: tuple[Project, ...] = (
     Project(
         name="On-Premise Regulatory RAG",
         url="https://github.com/marcoslozina/regulatory-rag-onprem",
-        summary="Air-gapped RAG with source citations and measured anti-hallucination abstention.",
-        tech=("Python", "FastAPI", "Ollama", "pgvector", "RAG"),
+        summary=(
+            "Cites its sources or abstains: two agents, rule-based supervisor, "
+            "OpenTelemetry, real-model evals in CI."
+        ),
+        tech=(
+            "Python", "FastAPI", "LangGraph", "Ollama", "pgvector", "OpenTelemetry", "RAG",
+        ),
     ),
 )
