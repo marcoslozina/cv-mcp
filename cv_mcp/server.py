@@ -46,7 +46,7 @@ def list_experience() -> dict:
 def get_experience(company: str) -> dict:
     """Details for one employer or client (case-insensitive partial match).
 
-    Examples: "globant", "latam", "tenpo", "osde". Globant appears twice (two clients),
+    Examples: "globant", "airline", "tenpo", "softplan". Globant appears twice (two clients),
     so a match can return several positions.
     """
     needle = company.strip().lower()
