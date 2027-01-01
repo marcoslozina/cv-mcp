@@ -68,14 +68,14 @@ EXPERIENCE: tuple[Experience, ...] = (
     ),
     Experience(
         company="Globant",
-        client="LATAM Airlines",
+        client="Airline",
         role="Senior Fullstack Developer & AI Engineer",
         start="2024-01",
         end="2026-11",
         bullets=(
             "Built the RAG/LLM retrieval layer in Python (LangChain, LangGraph, Vertex AI) "
             "feeding the airline's Java/Spring Boot core: document lookup cut from 20+ min "
-            "to sub-second across 300+ docs; patterns adopted by LATAM teams.",
+            "to sub-second across 300+ docs; patterns adopted by client teams.",
             "Built multi-step LLM automation pipelines in Python (Celery, n8n) deployed on "
             "GKE with the Gemini API.",
             "Alongside the AI work: led the Java 17 migration of core services and built "
@@ -107,7 +107,7 @@ EXPERIENCE: tuple[Experience, ...] = (
     ),
     Experience(
         company="Globant",
-        client="Equifax",
+        client="Credit bureau",
         role="Senior Fullstack Developer",
         start="2020-06",
         end="2022-01",
@@ -124,13 +124,13 @@ EXPERIENCE: tuple[Experience, ...] = (
     ),
     Experience(
         company="CDT Soluciones",
-        client="OSDE",
+        client="Health insurer",
         role="Fullstack Developer & Solution Architect",
         start="2017-07",
         end="2020-05",
         bullets=(
             "Led one of Argentina's first enterprise-scale conversational AI deployments "
-            "(Google Cloud AI + NLP) for a 3M+ member health insurer, automating ~30% of "
+            "(Google Cloud AI + NLP), automating ~30% of "
             "tier-1 support.",
             "Architected the multi-tenant GCP infrastructure and the Java/Spring Boot + "
             "Angular application.",

@@ -44,10 +44,10 @@ def test_list_experience_keeps_chronological_order_and_count():
     assert positions[0]["company"] == "Svitla Systems"
 
 
-def test_get_experience_by_client_name_finds_globant_latam():
-    result = get_experience("latam")
+def test_get_experience_by_client_type_finds_globant_airline():
+    result = get_experience("airline")
     assert len(result["matches"]) == 1
-    assert result["matches"][0]["client"] == "LATAM Airlines"
+    assert result["matches"][0]["client"] == "Airline"
 
 
 def test_get_experience_globant_returns_both_positions():

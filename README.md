@@ -25,7 +25,7 @@
 |---|---|
 | `get_profile()` | Name, headline, summary, languages, certifications, links |
 | `list_experience()` | Employers in order, with role and period |
-| `get_experience(company)` | Details for one employer or client (partial match: `"latam"`, `"tenpo"`) |
+| `get_experience(company)` | Details for one employer or client (partial match: `"airline"`, `"tenpo"`) |
 | `search_projects(technology)` | Projects that use a technology or keyword (`"fastapi"`, `"rag"`) |
 
 Every answer includes a `source` field pointing to the section of the Markdown CV it came from.
